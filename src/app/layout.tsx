@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 const syne = Syne({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["600"],
+  weight: ["600", "700"],
   display: "swap",
   preload: true,
 });
@@ -29,14 +29,12 @@ export const metadata: Metadata = {
     default: "Tsoncho",
     template: "%s — Tsoncho",
   },
-  description:
-    "Tsoncho Terziyski. AI, automation, and experiments.",
+  description: "Tsoncho Terziyski. AI, automation, and experiments.",
   authors: [{ name: "Tsoncho", url: "https://tsoncho.com" }],
   icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "Tsoncho",
-    description:
-      "Tsoncho Terziyski. AI, automation, and experiments.",
+    description: "Tsoncho Terziyski. AI, automation, and experiments.",
     url: "https://tsoncho.com",
     siteName: "tsoncho.com",
     locale: "en",
@@ -45,31 +43,21 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Tsoncho",
-    description:
-      "Tsoncho Terziyski. AI, automation, and experiments.",
+    description: "Tsoncho Terziyski. AI, automation, and experiments.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2efe6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0d0f" },
-  ],
-  colorScheme: "dark light",
+  themeColor: "#07080c",
+  colorScheme: "dark",
 };
-
-const themeInit = `(function(){try{var s=localStorage.getItem("theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} h-full antialiased`}
-      suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
-      </head>
       <body className="min-h-full bg-background font-sans text-foreground">
         {children}
       </body>
