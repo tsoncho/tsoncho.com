@@ -69,10 +69,10 @@ export function OrbitScene() {
     }
 
     const steps: Array<[number, Phase]> = [
-      [1200, "rise"],
-      [2500, "name"],
-      [3600, "rings"],
-      [5200, "live"],
+      [1900, "rise"],
+      [3400, "name"],
+      [4500, "rings"],
+      [6000, "live"],
     ];
     const timers = steps.map(([at, next]) => window.setTimeout(() => setPhase(next), at));
     return () => timers.forEach((timer) => window.clearTimeout(timer));
@@ -127,9 +127,9 @@ export function OrbitScene() {
 
       <div className="system" aria-label="Tsoncho">
         <svg className="rings" viewBox="0 0 100 100" aria-hidden="true">
-          <ellipse className="ring ring-a" cx="50" cy="50" rx="42" ry="16" pathLength="100" />
-          <ellipse className="ring ring-b" cx="50" cy="50" rx="33" ry="27" pathLength="100" />
-          <ellipse className="ring ring-c" cx="50" cy="50" rx="20" ry="20" pathLength="100" />
+          <ellipse className="ring ring-a" cx="50" cy="50" rx="46" ry="40" pathLength="100" />
+          <ellipse className="ring ring-b" cx="50" cy="50" rx="40" ry="34" pathLength="100" />
+          <ellipse className="ring ring-c" cx="50" cy="50" rx="34" ry="34" pathLength="100" />
         </svg>
 
         <a className="node node-github" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub">
@@ -154,9 +154,7 @@ export function OrbitScene() {
         </button>
 
         <button className="core" type="button" onClick={() => setPanel("about")}>
-          <span className="sphere" aria-hidden="true">
-            <span className="equator" />
-          </span>
+          <span className="sphere" aria-hidden="true" />
           <span className="core-copy">
             <span className="core-name">Tsoncho</span>
             <span className="core-hint">About</span>
@@ -197,7 +195,9 @@ export function OrbitScene() {
 
       <div className={`curtain${phase === "void" ? "" : " is-lift"}`} aria-hidden="true">
         <svg className="curtain-ring" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="16" pathLength="100" />
+          <circle className="draw draw-c" cx="50" cy="50" r="8" pathLength="100" />
+          <circle className="draw draw-a" cx="50" cy="50" r="18" pathLength="100" />
+          <circle className="draw draw-b" cx="50" cy="50" r="30" pathLength="100" />
         </svg>
       </div>
 
