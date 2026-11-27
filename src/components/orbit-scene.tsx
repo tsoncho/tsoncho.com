@@ -9,6 +9,50 @@ const PHASES = ["void", "rise", "name", "rings", "live"] as const;
 type Phase = (typeof PHASES)[number];
 type Panel = "about" | "projects" | null;
 
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 .5A11.5 11.5 0 0 0 .5 12.3c0 5.2 3.4 9.6 8.1 11.2.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.7.2 2.9.1 3.2.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"
+      />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        d="M3.5 6.5h17v11h-17z"
+      />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        d="m4 7 8 6 8-6"
+      />
+    </svg>
+  );
+}
+
+function ProjectsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z"
+      />
+      <path fill="none" stroke="currentColor" strokeWidth="1.6" d="M12 12.2 20 8M12 12.2V20.5M12 12.2 4 8" />
+    </svg>
+  );
+}
+
 export function OrbitScene() {
   const [phase, setPhase] = useState<Phase>("void");
   const [panel, setPanel] = useState<Panel>(null);
@@ -83,34 +127,31 @@ export function OrbitScene() {
 
       <div className="system" aria-label="Tsoncho">
         <svg className="rings" viewBox="0 0 100 100" aria-hidden="true">
-          <ellipse className="ring ring-a" cx="50" cy="50" rx="39" ry="15" pathLength="100" transform="rotate(-18 50 50)" />
-          <ellipse className="ring ring-b" cx="50" cy="50" rx="45" ry="23" pathLength="100" transform="rotate(24 50 50)" />
-          <ellipse className="ring ring-c" cx="50" cy="50" rx="31" ry="31" pathLength="100" transform="rotate(68 50 50)" />
+          <ellipse className="ring ring-a" cx="50" cy="50" rx="42" ry="16" pathLength="100" />
+          <ellipse className="ring ring-b" cx="50" cy="50" rx="33" ry="27" pathLength="100" />
+          <ellipse className="ring ring-c" cx="50" cy="50" rx="20" ry="20" pathLength="100" />
         </svg>
 
-        <div className="lane lane-a">
-          <a className="sat sat-github" href={GITHUB} target="_blank" rel="noreferrer">
-            <span className="sat-face">
-              <span className="sat-label">GitHub</span>
-            </span>
-          </a>
-        </div>
+        <a className="node node-github" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub">
+          <span className="node-icon">
+            <GitHubIcon />
+          </span>
+          <span className="node-name">GitHub</span>
+        </a>
 
-        <div className="lane lane-b">
-          <button className="sat sat-mail" type="button" onClick={copyEmail}>
-            <span className="sat-face">
-              <span className="sat-label">{copied ? "Copied" : "Email"}</span>
-            </span>
-          </button>
-        </div>
+        <button className="node node-mail" type="button" onClick={copyEmail} aria-label={copied ? "Copied" : "Email"}>
+          <span className="node-icon">
+            <MailIcon />
+          </span>
+          <span className="node-name">{copied ? "Copied" : "Email"}</span>
+        </button>
 
-        <div className="lane lane-c">
-          <button className="sat sat-projects" type="button" onClick={() => setPanel("projects")}>
-            <span className="sat-face">
-              <span className="sat-label">Projects</span>
-            </span>
-          </button>
-        </div>
+        <button className="node node-projects" type="button" onClick={() => setPanel("projects")} aria-label="Projects">
+          <span className="node-icon">
+            <ProjectsIcon />
+          </span>
+          <span className="node-name">Projects</span>
+        </button>
 
         <button className="core" type="button" onClick={() => setPanel("about")}>
           <span className="sphere" aria-hidden="true">

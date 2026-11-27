@@ -122,7 +122,7 @@ button:disabled { cursor: default; }
 .ring {
   fill: none;
   stroke: var(--line);
-  stroke-width: 0.18;
+  stroke-width: 0.16;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
 }
@@ -130,35 +130,29 @@ button:disabled { cursor: default; }
 .cosmos[data-phase="rings"] .ring-a,
 .cosmos[data-phase="live"] .ring-a {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.5s var(--ease);
+  transition: stroke-dashoffset 1.6s var(--ease);
 }
 
 .cosmos[data-phase="rings"] .ring-b,
 .cosmos[data-phase="live"] .ring-b {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.6s var(--ease) 0.35s;
+  transition: stroke-dashoffset 1.7s var(--ease) 0.3s;
 }
 
 .cosmos[data-phase="rings"] .ring-c,
 .cosmos[data-phase="live"] .ring-c {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.4s var(--ease) 0.7s;
+  transition: stroke-dashoffset 1.4s var(--ease) 0.6s;
 }
 
-.lane {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.lane-a { transform: rotate(-18deg); }
-.lane-b { transform: rotate(24deg); }
-.lane-c { transform: rotate(68deg); }
-
-.sat {
+.node {
   position: absolute;
   top: 0;
   left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -175,41 +169,61 @@ button:disabled { cursor: default; }
   z-index: 3;
 }
 
-.cosmos[data-phase="rings"] .sat,
-.cosmos[data-phase="live"] .sat {
+.node-github { --dur: 140s; --delay: -20s; offset-path: ellipse(42% 16% at 50% 50%); }
+.node-mail { --dur: 110s; --delay: -64s; offset-path: ellipse(33% 27% at 50% 50%); }
+.node-projects { --dur: 160s; --delay: -40s; offset-path: ellipse(20% 20% at 50% 50%); }
+
+.cosmos[data-phase="rings"] .node,
+.cosmos[data-phase="live"] .node {
   opacity: 1;
   transition: opacity 1s var(--ease);
 }
 
-.cosmos[data-phase="live"] .sat { pointer-events: auto; }
+.cosmos[data-phase="live"] .node { pointer-events: auto; }
 
-.sat-mail { transition-delay: 0.28s; }
-.sat-projects { transition-delay: 0.55s; }
+.node-mail { transition-delay: 0.25s; }
+.node-projects { transition-delay: 0.5s; }
 
-.sat-face {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  padding: 0.4rem 0.2rem;
+.node-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(244, 240, 230, 0.28);
+  border-radius: 50%;
+  background: rgba(12, 13, 15, 0.78);
+  box-shadow:
+    0 0 0 6px rgba(103, 104, 255, 0.08),
+    0 10px 24px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-.sat-github { --dur: 36s; --delay: -6s; offset-path: ellipse(39% 15% at 50% 50%); }
-.sat-github .sat-face { transform: rotate(18deg); }
-.sat-mail { --dur: 48s; --delay: -22s; offset-path: ellipse(45% 23% at 50% 50%); }
-.sat-mail .sat-face { transform: rotate(-24deg); }
-.sat-projects { --dur: 32s; --delay: -11s; offset-path: ellipse(31% 31% at 50% 50%); }
-.sat-projects .sat-face { transform: rotate(-68deg); }
+.node-icon svg { width: 15px; height: 15px; }
 
-.sat-label {
+.node-name {
+  position: absolute;
+  top: calc(100% + 0.45rem);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--fg);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
 }
 
-.sat:hover .sat-label,
-.sat:focus-visible .sat-label { color: var(--accent); }
+.node:hover .node-name,
+.node:focus-visible .node-name { opacity: 1; }
+
+.node:hover .node-icon,
+.node:focus-visible .node-icon {
+  border-color: var(--accent);
+  color: white;
+  box-shadow:
+    0 0 0 6px rgba(103, 104, 255, 0.16),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+}
 
 .core {
   position: relative;
@@ -401,9 +415,9 @@ button:disabled { cursor: default; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sat, .core { animation: none !important; }
-  .sat { offset-distance: 18%; }
-  .sat-mail { offset-distance: 62%; }
-  .sat-projects { offset-distance: 84%; }
+  .node, .core { animation: none !important; }
+  .node-github { offset-distance: 12%; }
+  .node-mail { offset-distance: 58%; }
+  .node-projects { offset-distance: 80%; }
   .ring { stroke-dashoffset: 0; }
 }
