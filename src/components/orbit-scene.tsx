@@ -5,22 +5,9 @@ import { useEffect, useId, useRef, useState } from "react";
 const EMAIL = "terziiskitsoncho@gmail.com";
 const GITHUB = "https://github.com/tsoncho";
 
-const PHASES = ["void", "core", "name", "rings", "links", "live"] as const;
+const PHASES = ["void", "rise", "name", "rings", "live"] as const;
 type Phase = (typeof PHASES)[number];
 type Panel = "about" | "projects" | null;
-
-const STATUS: Record<Phase, string> = {
-  void: "Calibrating",
-  core: "Core online",
-  name: "Identity lock",
-  rings: "Mapping orbits",
-  links: "Linking channels",
-  live: "System online",
-};
-
-function passed(phase: Phase, mark: Phase) {
-  return PHASES.indexOf(phase) >= PHASES.indexOf(mark);
-}
 
 export function OrbitScene() {
   const [phase, setPhase] = useState<Phase>("void");
@@ -29,7 +16,6 @@ export function OrbitScene() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const copyTimer = useRef<number | null>(null);
-  const live = phase === "live";
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,11 +25,10 @@ export function OrbitScene() {
     }
 
     const steps: Array<[number, Phase]> = [
-      [700, "core"],
-      [1700, "name"],
-      [2700, "rings"],
-      [4600, "links"],
-      [5900, "live"],
+      [1200, "rise"],
+      [2500, "name"],
+      [3600, "rings"],
+      [5200, "live"],
     ];
     const timers = steps.map(([at, next]) => window.setTimeout(() => setPhase(next), at));
     return () => timers.forEach((timer) => window.clearTimeout(timer));
@@ -90,18 +75,10 @@ export function OrbitScene() {
 
   return (
     <main className="cosmos" data-phase={phase}>
-      <div className="void-grid" aria-hidden="true" />
       <div className="stars" aria-hidden="true" />
-      <div className="frame" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
 
       <header className="mark">
         <span>Tsoncho</span>
-        <span>{live ? "System online" : STATUS[phase]}</span>
       </header>
 
       <div className="system" aria-label="Tsoncho">
@@ -114,7 +91,6 @@ export function OrbitScene() {
         <div className="lane lane-a">
           <a className="sat sat-github" href={GITHUB} target="_blank" rel="noreferrer">
             <span className="sat-face">
-              <span className="sat-index">01</span>
               <span className="sat-label">GitHub</span>
             </span>
           </a>
@@ -123,7 +99,6 @@ export function OrbitScene() {
         <div className="lane lane-b">
           <button className="sat sat-mail" type="button" onClick={copyEmail}>
             <span className="sat-face">
-              <span className="sat-index">02</span>
               <span className="sat-label">{copied ? "Copied" : "Email"}</span>
             </span>
           </button>
@@ -132,7 +107,6 @@ export function OrbitScene() {
         <div className="lane lane-c">
           <button className="sat sat-projects" type="button" onClick={() => setPanel("projects")}>
             <span className="sat-face">
-              <span className="sat-index">03</span>
               <span className="sat-label">Projects</span>
             </span>
           </button>
@@ -140,9 +114,7 @@ export function OrbitScene() {
 
         <button className="core" type="button" onClick={() => setPanel("about")}>
           <span className="sphere" aria-hidden="true">
-            <span className="meridian" />
             <span className="equator" />
-            <span className="sphere-sheen" />
           </span>
           <span className="core-copy">
             <span className="core-name">Tsoncho</span>
@@ -150,10 +122,6 @@ export function OrbitScene() {
           </span>
         </button>
       </div>
-
-      <p className="status" aria-hidden={live}>
-        {STATUS[phase]}
-      </p>
 
       {panel ? (
         <div className="veil" onClick={() => setPanel(null)}>
@@ -186,8 +154,10 @@ export function OrbitScene() {
         </div>
       ) : null}
 
-      <div className={`iris${passed(phase, "core") ? " is-open" : ""}${live ? " is-gone" : ""}`} aria-hidden="true">
-        <p className="iris-status">{STATUS[phase]}</p>
+      <div className={`curtain${phase === "void" ? "" : " is-lift"}`} aria-hidden="true">
+        <svg className="curtain-ring" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="16" pathLength="100" />
+        </svg>
       </div>
 
       <p className="sr-only" aria-live="polite">

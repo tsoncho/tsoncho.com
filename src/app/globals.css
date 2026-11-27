@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #05060a;
-  --fg: #f3f1ea;
-  --muted: #a9a59c;
-  --quiet: #7e7a72;
-  --accent: #7a7bff;
-  --line: rgba(243, 241, 234, 0.34);
+  --bg: #0c0d0f;
+  --fg: #f4f0e6;
+  --muted: #b4afa5;
+  --quiet: #8a867e;
+  --accent: #6768ff;
+  --line: rgba(244, 240, 230, 0.26);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
 }
@@ -61,61 +61,27 @@ button:disabled { cursor: default; }
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse 42% 34% at 50% 48%, rgba(122, 123, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 28% 22% at 50% 48%, rgba(244, 240, 230, 0.045), transparent 72%),
     var(--bg);
 }
 
-.void-grid,
-.stars,
-.frame {
+.stars {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-
-.void-grid {
   background-image:
-    linear-gradient(rgba(243, 241, 234, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(243, 241, 234, 0.045) 1px, transparent 1px);
-  background-size: 84px 84px;
-  mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 62%);
-  opacity: 0;
-  transition: opacity 1.6s var(--ease);
-}
-
-.cosmos[data-phase="live"] .void-grid { opacity: 1; }
-
-.stars {
-  background-image:
-    radial-gradient(1px 1px at 18% 24%, rgba(243, 241, 234, 0.55) 50%, transparent 51%),
-    radial-gradient(1px 1px at 74% 16%, rgba(243, 241, 234, 0.35) 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 82% 70%, rgba(122, 123, 255, 0.85) 50%, transparent 51%),
-    radial-gradient(1px 1px at 28% 78%, rgba(243, 241, 234, 0.28) 50%, transparent 51%);
+    radial-gradient(1px 1px at 18% 24%, rgba(244, 240, 230, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 74% 16%, rgba(244, 240, 230, 0.28) 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 70%, rgba(244, 240, 230, 0.22) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 78%, rgba(244, 240, 230, 0.2) 50%, transparent 51%);
   opacity: 0;
   transition: opacity 1.8s var(--ease);
 }
 
 .cosmos[data-phase="rings"] .stars,
-.cosmos[data-phase="links"] .stars,
 .cosmos[data-phase="live"] .stars { opacity: 1; }
 
-.frame span {
-  position: absolute;
-  width: 1.15rem;
-  height: 1.15rem;
-  opacity: 0;
-  transition: opacity 1s var(--ease);
-}
-
-.cosmos[data-phase="live"] .frame span { opacity: 0.7; }
-
-.frame span:nth-child(1) { top: 1rem; left: 1rem; border-top: 1px solid var(--fg); border-left: 1px solid var(--fg); }
-.frame span:nth-child(2) { top: 1rem; right: 1rem; border-top: 1px solid var(--fg); border-right: 1px solid var(--fg); }
-.frame span:nth-child(3) { bottom: 1rem; left: 1rem; border-bottom: 1px solid var(--fg); border-left: 1px solid var(--fg); }
-.frame span:nth-child(4) { bottom: 1rem; right: 1rem; border-bottom: 1px solid var(--fg); border-right: 1px solid var(--fg); }
-
-.mark,
-.status {
+.mark {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.66rem;
   letter-spacing: 0.2em;
@@ -162,24 +128,21 @@ button:disabled { cursor: default; }
 }
 
 .cosmos[data-phase="rings"] .ring-a,
-.cosmos[data-phase="links"] .ring-a,
 .cosmos[data-phase="live"] .ring-a {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.35s var(--ease);
+  transition: stroke-dashoffset 1.5s var(--ease);
 }
 
 .cosmos[data-phase="rings"] .ring-b,
-.cosmos[data-phase="links"] .ring-b,
 .cosmos[data-phase="live"] .ring-b {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.45s var(--ease) 0.45s;
+  transition: stroke-dashoffset 1.6s var(--ease) 0.35s;
 }
 
 .cosmos[data-phase="rings"] .ring-c,
-.cosmos[data-phase="links"] .ring-c,
 .cosmos[data-phase="live"] .ring-c {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.25s var(--ease) 0.9s;
+  transition: stroke-dashoffset 1.4s var(--ease) 0.7s;
 }
 
 .lane {
@@ -212,16 +175,16 @@ button:disabled { cursor: default; }
   z-index: 3;
 }
 
-.cosmos[data-phase="links"] .sat,
+.cosmos[data-phase="rings"] .sat,
 .cosmos[data-phase="live"] .sat {
   opacity: 1;
-  transition: opacity 0.9s var(--ease);
+  transition: opacity 1s var(--ease);
 }
 
 .cosmos[data-phase="live"] .sat { pointer-events: auto; }
 
-.sat-mail { transition-delay: 0.22s; }
-.sat-projects { transition-delay: 0.46s; }
+.sat-mail { transition-delay: 0.28s; }
+.sat-projects { transition-delay: 0.55s; }
 
 .sat-face {
   display: inline-flex;
@@ -237,20 +200,11 @@ button:disabled { cursor: default; }
 .sat-projects { --dur: 32s; --delay: -11s; offset-path: ellipse(31% 31% at 50% 50%); }
 .sat-projects .sat-face { transform: rotate(-68deg); }
 
-.sat-index,
 .sat-label {
   font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.66rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-}
-
-.sat-index {
-  font-size: 0.58rem;
-  color: var(--accent);
-}
-
-.sat-label {
-  font-size: 0.68rem;
   color: var(--fg);
 }
 
@@ -269,27 +223,19 @@ button:disabled { cursor: default; }
   color: var(--fg);
   cursor: pointer;
   opacity: 0;
-  transform: scale(0.55);
-  filter: blur(14px);
 }
 
-.cosmos[data-phase="core"] .core,
+.cosmos[data-phase="rise"] .core,
 .cosmos[data-phase="name"] .core,
 .cosmos[data-phase="rings"] .core,
-.cosmos[data-phase="links"] .core,
 .cosmos[data-phase="live"] .core {
   opacity: 1;
-  transform: none;
-  filter: none;
-  transition: opacity 1.15s var(--ease), transform 1.5s var(--ease), filter 1.2s var(--ease);
+  transition: opacity 1.6s var(--ease);
 }
 
 .core { pointer-events: none; }
 
-.cosmos[data-phase="live"] .core {
-  animation: hover 9s var(--ease) 1.2s infinite;
-  pointer-events: auto;
-}
+.cosmos[data-phase="live"] .core { pointer-events: auto; }
 
 .sphere {
   position: absolute;
@@ -297,41 +243,24 @@ button:disabled { cursor: default; }
   border-radius: 50%;
   overflow: hidden;
   background:
-    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.78), transparent 12%),
-    radial-gradient(circle at 62% 72%, rgba(122, 123, 255, 0.45), transparent 34%),
-    radial-gradient(circle at 50% 48%, #2c2f58 0%, #12131c 48%, #07080d 76%);
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85), transparent 13%),
+    radial-gradient(circle at 70% 76%, rgba(103, 104, 255, 0.18), transparent 28%),
+    radial-gradient(circle at 50% 48%, #3a3c44 0%, #1a1c20 46%, #0c0d0f 78%);
   box-shadow:
-    inset -18px -26px 40px rgba(0, 0, 0, 0.65),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 80px rgba(122, 123, 255, 0.22);
-}
-
-.meridian,
-.equator,
-.sphere-sheen { position: absolute; pointer-events: none; }
-
-.meridian {
-  inset: 8%;
-  border-radius: 50%;
-  border: 1px solid rgba(243, 241, 234, 0.16);
-  border-left-color: transparent;
-  border-right-color: transparent;
-  animation: spin 22s linear infinite;
+    inset -18px -26px 40px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 18px 50px rgba(0, 0, 0, 0.35);
 }
 
 .equator {
-  left: -6%;
-  right: -6%;
+  position: absolute;
+  left: -5%;
+  right: -5%;
   top: 50%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(122, 123, 255, 0.9), transparent);
-  transform: rotate(-16deg);
-}
-
-.sphere-sheen {
-  inset: 0;
-  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.14) 50%, transparent 60%);
-  animation: spin 14s linear infinite;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(244, 240, 230, 0.45), transparent);
+  transform: rotate(-14deg);
 }
 
 .core-copy {
@@ -345,7 +274,6 @@ button:disabled { cursor: default; }
 
 .cosmos[data-phase="name"] .core-copy,
 .cosmos[data-phase="rings"] .core-copy,
-.cosmos[data-phase="links"] .core-copy,
 .cosmos[data-phase="live"] .core-copy {
   opacity: 1;
   transform: none;
@@ -368,60 +296,37 @@ button:disabled { cursor: default; }
   color: rgba(243, 241, 234, 0.62);
 }
 
-.status {
-  position: absolute;
-  bottom: max(1.2rem, env(safe-area-inset-bottom));
-  margin: 0;
-  opacity: 1;
-  transition: opacity 0.6s var(--ease);
-}
-
-.cosmos[data-phase="live"] .status { opacity: 0; }
-
-.iris {
+.curtain {
   position: fixed;
   inset: 0;
   z-index: 30;
   display: grid;
   place-items: center;
-  pointer-events: none;
-  transition: opacity 0.9s var(--ease);
+  background: var(--bg);
+  transition: opacity 1.6s var(--ease);
 }
 
-.iris::before {
-  content: "";
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  box-shadow: 0 0 0 160vmax var(--bg);
-  transition: width 1.45s var(--ease), height 1.45s var(--ease);
-}
-
-.iris.is-open::before { width: 28vmin; height: 28vmin; }
-.cosmos[data-phase="name"] .iris::before { width: 38vmin; height: 38vmin; }
-.cosmos[data-phase="rings"] .iris::before { width: 125vmin; height: 125vmin; transition-duration: 1.8s; }
-.cosmos[data-phase="links"] .iris::before { width: 160vmin; height: 160vmin; }
-
-.iris.is-gone {
+.curtain.is-lift {
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
 }
 
-.iris-status {
-  position: absolute;
-  bottom: 18%;
-  margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--fg);
+.curtain-ring {
+  width: min(22vmin, 150px);
+  height: min(22vmin, 150px);
+  transition: opacity 0.8s var(--ease);
 }
 
-.cosmos[data-phase="rings"] .iris-status,
-.cosmos[data-phase="links"] .iris-status,
-.iris.is-gone .iris-status { opacity: 0; }
+.curtain.is-lift .curtain-ring { opacity: 0; }
+
+.curtain-ring circle {
+  fill: none;
+  stroke: rgba(244, 240, 230, 0.75);
+  stroke-width: 0.7;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 1.15s var(--ease) 0.2s forwards;
+}
 
 .veil {
   position: fixed;
@@ -479,12 +384,8 @@ button:disabled { cursor: default; }
 .sheet-close:focus-visible { color: var(--fg); }
 
 @keyframes travel { to { offset-distance: 100%; } }
-@keyframes spin { to { transform: rotate(360deg); } }
 
-@keyframes hover {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
+@keyframes draw { to { stroke-dashoffset: 0; } }
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -497,11 +398,10 @@ button:disabled { cursor: default; }
   .system { width: min(104vmin, 560px); height: min(104vmin, 560px); }
   .core { width: 40vmin; height: 40vmin; }
   .sat-label { font-size: 0.6rem; letter-spacing: 0.14em; }
-  .frame span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sat, .meridian, .sphere-sheen, .core { animation: none !important; }
+  .sat, .core { animation: none !important; }
   .sat { offset-distance: 18%; }
   .sat-mail { offset-distance: 62%; }
   .sat-projects { offset-distance: 84%; }
